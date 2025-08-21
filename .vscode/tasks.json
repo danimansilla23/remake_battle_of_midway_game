@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Java Project",
+            "type": "shell",
+            "command": "javac",
+            "args": [
+                "-d",
+                "build/classes",
+                "-cp",
+                ".",
+                "src/battelofmidway/*.java"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Battle of Midway",
+            "type": "shell",
+            "command": "java",
+            "args": [
+                "-cp",
+                "build/classes",
+                "battelofmidway.Menu"
+            ],
+            "group": "test",
+            "dependsOn": "Compile Java Project",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}
